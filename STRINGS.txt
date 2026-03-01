@@ -1,0 +1,230 @@
+Reverse String
+
+import java.util.*;
+
+public class ReverseString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String rev = "";
+
+        for (int i = s.length() - 1; i >= 0; i--) {
+            rev += s.charAt(i);
+        }
+
+        System.out.println(rev);
+    }
+}
+
+Odd Even Index
+
+import java.util.*;
+
+public class OddEvenIndex {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+
+        String even = "";
+        String odd = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            if (i % 2 == 0)
+                even += s.charAt(i);
+            else
+                odd += s.charAt(i);
+        }
+
+        System.out.println(even);
+        System.out.println(odd);
+    }
+}
+
+Occurrence of a Character
+
+import java.util.*;
+
+public class CharacterOccurrence {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        char ch = sc.next().charAt(0);
+
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == ch)
+                count++;
+        }
+
+        System.out.println(count);
+    }
+}
+
+Vowels in a String
+
+import java.util.*;
+
+public class VowelsInString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine().toLowerCase();
+
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+                count++;
+        }
+
+        System.out.println(count);
+    }
+}
+
+Digits in a String
+
+import java.util.*;
+
+public class DigitsInString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (Character.isDigit(s.charAt(i)))
+                count++;
+        }
+
+        System.out.println(count);
+    }
+}
+
+Count Vowels and Consonants
+
+import java.util.*;
+
+public class CountVowelsConsonants {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine().toLowerCase();
+
+        int vowels = 0, consonants = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch >= 'a' && ch <= 'z') {
+                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+                    vowels++;
+                else
+                    consonants++;
+            }
+        }
+
+        System.out.println(vowels);
+        System.out.println(consonants);
+    }
+}
+
+Toggle Case of Characters
+
+import java.util.*;
+
+public class ToggleCase {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String result = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (Character.isUpperCase(ch))
+                result += Character.toLowerCase(ch);
+            else if (Character.isLowerCase(ch))
+                result += Character.toUpperCase(ch);
+            else
+                result += ch;
+        }
+
+        System.out.println(result);
+    }
+}
+
+Compress a String
+
+import java.util.*;
+
+public class CompressString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+
+        String result = "";
+        int count = 1;
+
+        for (int i = 1; i <= s.length(); i++) {
+            if (i < s.length() && s.charAt(i) == s.charAt(i - 1)) {
+                count++;
+            } else {
+                result += s.charAt(i - 1) + "" + count;
+                count = 1;
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+
+Check Anagrams
+
+import java.util.*;
+
+public class AnagramCheck {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.nextLine().toLowerCase();
+        String s2 = sc.nextLine().toLowerCase();
+
+        char[] a1 = s1.toCharArray();
+        char[] a2 = s2.toCharArray();
+
+        Arrays.sort(a1);
+        Arrays.sort(a2);
+
+        if (Arrays.equals(a1, a2))
+            System.out.println("Anagram");
+        else
+            System.out.println("Not Anagram");
+    }
+}
+
+Pangram
+
+import java.util.*;
+
+public class Pangram {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine().toLowerCase();
+
+        boolean[] alphabet = new boolean[26];
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch >= 'a' && ch <= 'z')
+                alphabet[ch - 'a'] = true;
+        }
+
+        boolean isPangram = true;
+        for (int i = 0; i < 26; i++) {
+            if (!alphabet[i]) {
+                isPangram = false;
+                break;
+            }
+        }
+
+        if (isPangram)
+            System.out.println("YES");
+        else
+            System.out.println("NO");
+    }
+}
